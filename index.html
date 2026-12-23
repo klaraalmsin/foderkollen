@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">    
+    <script src="script.js" defer></script>
+
+</head>
+<body>
+    <main>
+        <section id="kalender" class="sida">
+            <h1>Kalender</h1>
+            <div class="ac-calendar-container">
+                <div class="ac-calendar-header">
+                    <button class="ac-arrow" id="prev-month" type="button" aria-label="Föregående månad">
+                        <span aria-hidden="true">&larr;</span>
+                    </button>
+                    <span class="ac-month-title" id="calendar-month-year"></span>
+                    <button class="ac-arrow" id="next-month" type="button" aria-label="Nästa månad">
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+
+                <div class="ac-weekdays">
+                    <div>Mån</div>
+                    <div>Tis</div>
+                    <div>Ons</div>
+                    <div>Tor</div>
+                    <div>Fre</div>
+                    <div>Lör</div>
+                    <div>Sön</div>
+                </div>
+
+                <div class="ac-days" id="calendar-days"></div>
+            </div>
+
+            <div id="activity-modal" class="activity-modal" hidden>
+                <h2 id="modal-title">Lägg till aktivitet</h2>
+                <label>Datum
+                    <input type="date" id="act-date">
+                </label>
+                <label>Aktivitet
+                    <input type="text" id="act-text" maxlength="500" placeholder="T.ex. Träningspass">
+                </label>
+                <div class="activity-modal-actions">
+                    <button id="save-activity" type="button">Spara</button>
+                    <button id="delete-activity" type="button" hidden>Ta bort</button>
+                    <button id="close-activity-modal" type="button">Avbryt</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="foderstat" class="sida" hidden>
+            <h1>Foderstat</h1>
+            <div class="foderstat-innehall">
+                <form id="feed-form" class="foderstat-form">
+                    <label>
+                        Foder
+                        <input id="feed-name" type="text" maxlength="80" placeholder="Exempel: Hö" required>
+                    </label>
+                    <label>
+                        Mängd
+                        <input id="feed-amount" type="number" min="0.01" step="any" placeholder="Exempel: 2.5" required>
+                    </label>
+                    <label>
+                        Enhet
+                        <select id="feed-unit" required>
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                            <option value="dl">dl</option>
+                            <option value="ml">ml</option>
+                            <option value="st/portion">st/portion</option>
+                        </select>
+                    </label>
+                    <label>
+                        Tid på dagen
+                        <select id="feed-time" required>
+                            <option value="Morgon">Morgon</option>
+                            <option value="Mitt på dagen">Mitt på dagen</option>
+                            <option value="Kväll">Kväll</option>
+                            <option value="Natt">Natt</option>
+                        </select>
+                    </label>
+                    <button type="submit">Lägg till foder</button>
+                </form>
+
+                <div class="foderstat-tabell-wrap">
+                    <table class="foderstat">
+                        <thead>
+                            <tr>
+                                <th scope="col">Foder</th>
+                                <th scope="col">Mängd</th>
+                                <th scope="col">Tid</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="feed-table-body"></tbody>
+                    </table>
+                </div>
+                <p id="feed-empty-message" class="foderstat-tom">Inget foder tillagt ännu.</p>
+            </div>
+        </section>
+
+        <section id="form" class="sida" hidden>
+            <h1>Formulär för foderberäkning</h1>
+            <div class="form-innehall">
+                <form class="form-form">
+                    <label>
+                        E-post
+                        <input type="email" name="email" autocomplete="email" placeholder="namn@exempel.se" required>
+                    </label>
+                    <label>
+                        Typ av häst eller ras
+                        <input type="text" name="horse-type" placeholder="Exempel: ponny, varmblod" required>
+                    </label>
+                    <label>
+                        Hästens ålder (år)
+                        <input type="number" name="horse-age" min="0" step="1" required>
+                    </label>
+                    <label>
+                        Hästens vikt (kg)
+                        <input type="number" name="horse-weight" min="1" step="any" required>
+                    </label>
+                    <label>
+                        Typ av ridning eller arbete
+                        <input type="text" name="exercise-type" placeholder="Exempel: skogsridning, dressyr">
+                    </label>
+                    <label>
+                        Aktivitetsnivå
+                        <select name="activity-level" required>
+                            <option value="">Välj nivå</option>
+                            <option value="vila">Vila</option>
+                            <option value="latt">Lätt</option>
+                            <option value="mattlig">Måttlig</option>
+                            <option value="hard">Hård</option>
+                        </select>
+                    </label>
+                    <label class="form-form-ovrigt">
+                        Övriga uppgifter
+                        <textarea name="other-details" rows="4" placeholder="Till exempel mål eller särskilda behov"></textarea>
+                    </label>
+                    <button type="form" disabled>Beräkning kommer snart</button>
+                </form>
+                <p class="form-form-info">Uppgifterna sparas eller skickas inte ännu.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="meny">
+        <button class="box active" type="button" data-sida="kalender" aria-controls="kalender">
+            <img src="ikoner/calendar.svg" alt="Kalender" >
+            <span>Kalender</span>
+        </button>
+
+        <button class="box" type="button" data-sida="foderstat" aria-controls="foderstat">
+            <img src="ikoner/bucket.svg" alt="Foderstat" >
+            <span>Foderstat</span>
+        </button>
+
+        <button class="box" type="button" data-sida="form" aria-controls="form">
+            <img src="ikoner/form.svg" alt="Foderberäkning">
+            <span>Beräkning foderstat</span>
+        </button>
+    </div>
+
+</body>
+</html>
+

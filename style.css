@@ -13,7 +13,7 @@
 
 body {
     background-color: var(--background-color);
-    background-image: url('ikoner/background.png');
+    background-image: url('background.png');
     background-position: center top;
     background-repeat: no-repeat;
     background-size: cover;

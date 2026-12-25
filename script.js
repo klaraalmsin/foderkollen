@@ -199,6 +199,7 @@ visaSida(giltigStartSida ? startSida : giltigSparadSida ? sparadSida : "kalender
     const emptyMessage = document.getElementById("feed-empty-message");
     if (!form || !tableBody || !emptyMessage) return;
 
+    const feedTable = tableBody.closest(".foderstat");
     const storageKey = "foderstat";
     const nameInput = document.getElementById("feed-name");
     const amountInput = document.getElementById("feed-amount");
@@ -230,15 +231,23 @@ visaSida(giltigStartSida ? startSida : giltigSparadSida ? sparadSida : "kalender
         localStorage.setItem(storageKey, JSON.stringify(feeds));
     }
 
+    function getTimeLabel(value) {
+        const timeOption = Array.from(timeInput.options).find(function (option) {
+            return option.value === value;
+        });
+        return timeOption ? timeOption.textContent : value;
+    }
+
     function makeTimeSelect(value) {
         const select = document.createElement("select");
-        ["Morgon", "Mitt på dagen", "Kväll", "Natt"].forEach(function (time) {
+        Array.from(timeInput.options).forEach(function (timeOption) {
             const option = document.createElement("option");
-            option.value = time;
-            option.textContent = time;
-            option.selected = time === value;
+            option.value = timeOption.value;
+            option.textContent = timeOption.textContent;
+            option.selected = timeOption.value === value;
             select.appendChild(option);
         });
+        select.setAttribute("aria-label", "Tid på dagen");
         return select;
     }
 
@@ -257,6 +266,7 @@ visaSida(giltigStartSida ? startSida : giltigSparadSida ? sparadSida : "kalender
 
     function renderFeeds() {
         tableBody.replaceChildren();
+        feedTable.classList.remove("is-editing");
         emptyMessage.hidden = feeds.length > 0;
 
         feeds.forEach(function (feed, index) {
@@ -270,7 +280,7 @@ visaSida(giltigStartSida ? startSida : giltigSparadSida ? sparadSida : "kalender
 
             nameCell.textContent = feed.namn;
             amountCell.textContent = `${feed.mangd} ${feed.enhet}`;
-            timeCell.textContent = feed.tid;
+            timeCell.textContent = getTimeLabel(feed.tid);
 
             editButton.type = "button";
             editButton.textContent = "Ändra";
@@ -278,9 +288,13 @@ visaSida(giltigStartSida ? startSida : giltigSparadSida ? sparadSida : "kalender
                 const nameEditor = document.createElement("input");
                 const amountEditor = document.createElement("input");
                 const unitEditor = makeUnitSelect(feed.enhet);
+                const amountEditorGroup = document.createElement("div");
                 const timeEditor = makeTimeSelect(feed.tid);
                 const saveButton = document.createElement("button");
                 const cancelButton = document.createElement("button");
+                const editActionsRow = document.createElement("tr");
+                const editActionsCell = document.createElement("td");
+                const editActions = document.createElement("div");
 
                 nameEditor.type = "text";
                 nameEditor.maxLength = 80;
@@ -297,12 +311,21 @@ visaSida(giltigStartSida ? startSida : giltigSparadSida ? sparadSida : "kalender
                 saveButton.textContent = "Spara";
                 cancelButton.type = "button";
                 cancelButton.textContent = "Avbryt";
+                editActionsRow.className = "foderstat-edit-actions-row";
+                editActionsCell.colSpan = 3;
+                editActions.className = "foderstat-edit-actions";
+                amountEditorGroup.className = "foderstat-edit-amount";
+                amountEditorGroup.append(amountEditor, unitEditor);
+                editActions.append(saveButton, cancelButton);
+                editActionsCell.appendChild(editActions);
+                editActionsRow.appendChild(editActionsCell);
 
+                feedTable.classList.add("is-editing");
                 nameCell.replaceChildren(nameEditor);
-                amountCell.replaceChildren(amountEditor);
-                amountCell.appendChild(unitEditor);
+                amountCell.replaceChildren(amountEditorGroup);
                 timeCell.replaceChildren(timeEditor);
-                actionsCell.replaceChildren(saveButton, cancelButton);
+                actionsCell.replaceChildren();
+                tableBody.insertBefore(editActionsRow, row.nextSibling);
 
                 saveButton.addEventListener("click", function () {
                     const name = nameEditor.value.trim();

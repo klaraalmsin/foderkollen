@@ -2,8 +2,8 @@
 <html lang="sv">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">    
+    <title>Foderkollen</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">    
     <script src="script.js" defer></script>
+    <script src="https://kit.fontawesome.com/f8a213bc41.js" crossorigin="anonymous"></script>
 
 </head>
 <body>
@@ -83,9 +84,9 @@
                         Tid på dagen
                         <select id="feed-time" required>
                             <option value="Morgon">Morgon</option>
-                            <option value="Mitt på dagen">Mitt på dagen</option>
-                            <option value="Kväll">Kväll</option>
-                            <option value="Natt">Natt</option>
+                            <option value="Mitt på dagen">Lunch</option>
+                            <option value="Kväll">Eftermiddag</option>
+                            <option value="Natt">Kväll</option>
                         </select>
                     </label>
                     <button type="submit">Lägg till foder</button>
@@ -109,17 +110,9 @@
         </section>
 
         <section id="form" class="sida" hidden>
-            <h1>Formulär för foderberäkning</h1>
+            <h1>Foderberäkning</h1>
             <div class="form-innehall">
                 <form class="form-form">
-                    <label>
-                        E-post
-                        <input type="email" name="email" autocomplete="email" placeholder="namn@exempel.se" required>
-                    </label>
-                    <label>
-                        Typ av häst eller ras
-                        <input type="text" name="horse-type" placeholder="Exempel: ponny, varmblod" required>
-                    </label>
                     <label>
                         Hästens ålder (år)
                         <input type="number" name="horse-age" min="0" step="1" required>
@@ -148,25 +141,24 @@
                     </label>
                     <button type="form" disabled>Beräkning kommer snart</button>
                 </form>
-                <p class="form-form-info">Uppgifterna sparas eller skickas inte ännu.</p>
             </div>
         </section>
     </main>
 
     <div class="meny">
         <button class="box active" type="button" data-sida="kalender" aria-controls="kalender">
-            <img src="calendar.svg" alt="Kalender" >
-            <span>Kalender</span>
+        <i class="fa-solid fa-calendar-days"></i>            
+        <span>Kalender</span>
         </button>
 
         <button class="box" type="button" data-sida="foderstat" aria-controls="foderstat">
-            <img src="bucket.svg" alt="Foderstat" >
-            <span>Foderstat</span>
+        <i class="fa-solid fa-jar-wheat"></i>            
+        <span>Foderstat</span>
         </button>
 
         <button class="box" type="button" data-sida="form" aria-controls="form">
-            <img src="form.svg" alt="Foderberäkning">
-            <span>Beräkning foderstat</span>
+        <i class="fa-solid fa-file-pen"></i>
+        <span>Foderberäkning</span>
         </button>
     </div>
 

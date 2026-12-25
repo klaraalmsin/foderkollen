@@ -13,12 +13,12 @@
 
 body {
     background-color: var(--background-color);
-    background-image: url('background.png');
     background-position: center top;
     background-repeat: no-repeat;
     background-size: cover;
     font-family: var(--font-family);
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     min-height: 100vh;
     margin: 0;
@@ -43,13 +43,18 @@ h1 {
     position: fixed;
     bottom: 30px;
     left: 50%;
+    width: min(90vw, 100%);
     transform: translateX(-50%);
     border-radius: 40px;
-    padding: 6px;
+    padding: 3px;
     font-weight: bold;
     border: 3px solid var(--border-color);
     box-shadow: 0px 3px 5px var(--shadow);
     background-color: var(--border-color);
+}
+
+.meny .box {
+    font-size: 13px;
 }
 
 .box {
@@ -68,7 +73,6 @@ h1 {
     min-height: 30px;
     color: var(--text-color);
     font-size: 12px;
-    text-align: bottom;
     margin: 5px 2px 5px 2px;
     cursor: pointer;
     transition-duration: 0.4s;
@@ -98,14 +102,14 @@ h1 {
 
 
 .box img {
-    width: 25px;
-    height: 25px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
 }
 
 .box:hover img {
-    width: 25px;
-    height: 25px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
     filter: brightness(0) invert(1);
     transition-duration: 0.2s;
@@ -115,9 +119,14 @@ h1 {
     filter: brightness(0) invert(1);
 }
 
+.sida {
+    height: calc(100vh - 90px);
+    height: calc(100dvh - 90px);
+    overflow-y: auto;
+}
+
 #kalender {
     position: relative;
-    min-height: 100vh;
 }
 
 #kalender h1 {
@@ -133,6 +142,7 @@ h1 {
     padding: 48px 14px 18px;
     box-sizing: border-box;
     border: 2px solid var(--border);
+    border-radius: 16px;
     background: var(--background-color);
     box-shadow: 0 12px 28px var(--shadow);
     color: var(--text-color);
@@ -175,9 +185,7 @@ h1 {
 }
 
 .ac-arrow:hover {
-    background: var(--primary-color);
     color: var(--active-color);
-    transform: translateY(-1px);
 }
 
 .ac-arrow:active {
@@ -243,17 +251,15 @@ h1 {
 }
 
 .activity-modal {
-    position: fixed;
-    z-index: 10;
-    left: 50%;
-    bottom: 125px;
-    width: min(82vw, 340px);
-    transform: translateX(-50%);
+    position: relative;
+    width: min(82vw, 390px);
+    margin: 5px auto 130px;
     box-sizing: border-box;
     padding: 16px;
     border: 2px solid #6b6559;
+    border-radius: 16px;
     background: var(--background-color);
-    box-shadow: 0 12px 28px rgba(48, 43, 38, 0.22);
+    box-shadow: 0 5px 10px var(--shadow)
 }
 
 .activity-modal h2 {
@@ -306,29 +312,24 @@ h1 {
 }
 
 
-#foderstat {
-    height: 100vh;
-    overflow-y: auto;
-}
-
-#foderstat h1 {
+#foderstat h1,
+#form h1 {
     top: 7vh;
     margin: 0;
     font-weight: bold;
 }
 
-.foderstat-innehall {
+.foderstat-innehall,
+.form-innehall {
     width: min(85vw, 760px);
     margin: 8vh auto 0;
     padding-bottom: 130px;
 }
 
-.foderstat-form {
+.foderstat-form,
+.form-form {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-    align-items: end;
     gap: 10px;
-    margin-bottom: 1px;
     padding: 14px;
     border: 1px solid var(--border);
     border-radius: 18px;
@@ -336,7 +337,18 @@ h1 {
     box-shadow: 0 4px 12px var(--shadow);
 }
 
-.foderstat-form label {
+.foderstat-form {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: end;
+    margin-bottom: 1px;
+}
+
+.form-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.foderstat-form label,
+.form-form label {
     display: grid;
     gap: 5px;
     color: var(--text-color);
@@ -348,15 +360,36 @@ h1 {
 .foderstat-form button,
 .foderstat button,
 .foderstat select,
-.foderstat input {
+.foderstat input,
+.form-form input,
+.form-form select,
+.form-form textarea,
+.form-form button {
     box-sizing: border-box;
-    min-height: 36px;
-    padding: 7px 9px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--background-color);
     color: var(--text-color);
     font: inherit;
+}
+
+.foderstat-form input,
+.foderstat-form select,
+.foderstat-form button,
+.foderstat button,
+.foderstat select,
+.foderstat input {
+    min-height: 36px;
+    padding: 7px 9px;
+}
+
+.form-form input,
+.form-form select,
+.form-form textarea,
+.form-form button {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
 }
 
 #feed-name {
@@ -399,6 +432,22 @@ h1 {
     text-align: center;
 }
 
+.foderstat.is-editing {
+    table-layout: fixed;
+}
+
+.foderstat.is-editing tr:not(.foderstat-edit-actions-row) > :last-child {
+    display: none;
+}
+
+.foderstat.is-editing tr:not(.foderstat-edit-actions-row) > :not(:last-child) {
+    width: 33.333%;
+}
+
+.foderstat.is-editing .foderstat-edit-actions-row td {
+    width: auto;
+}
+
 .foderstat th,
 .foderstat td {
     padding: 10px 12px;
@@ -412,6 +461,28 @@ h1 {
 
 .foderstat td:last-child {
     white-space: nowrap;
+}
+
+.foderstat td input,
+.foderstat td select {
+    width: 100%;
+    min-width: 0;
+}
+
+.foderstat-edit-amount {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.foderstat-edit-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.foderstat-edit-actions-row td {
+    padding-top: 0;
 }
 
 .foderstat-tom {
@@ -433,56 +504,6 @@ h1 {
         padding: 8px 6px;
         font-size: 12px;
     }
-}
-
-#form {
-    height: 100vh;
-    overflow-y: auto;
-}
-
-#form h1 {
-    top: 7vh;
-    margin: 10px 10px 0 0;
-    font-weight: bold;
-}
-
-.form-innehall {
-    width: min(85vw, 760px);
-    margin: 8vh auto 0;
-    padding-bottom: 130px;
-}
-
-.form-form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 16px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: var(--background-color);
-    box-shadow: 0 4px 12px var(--shadow);
-}
-
-.form-form label {
-    display: grid;
-    gap: 5px;
-    color: var(--text-color);
-    font-size: 13px;
-}
-
-.form-form input,
-.form-form select,
-.form-form textarea,
-.form-form button {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 38px;
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--background-color);
-    color: var(--text-color);
-    font: inherit;
 }
 
 .form-form textarea {
@@ -519,3 +540,4 @@ h1 {
         grid-column: auto;
     }
 }
+
